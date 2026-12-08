@@ -1,68 +1,156 @@
-# colorizador 🎨
+# 🎨 Colorizador
 
-Uma biblioteca Python ultra-simples, em **português**, feita para facilitar a estilização de menus e saídas no terminal. Criada especialmente para ajudar iniciantes, desenvolvedores de scripts rápidos e a comunidade que utiliza o **Termux** no celular!
+> Uma biblioteca Python simples e em português para dar cor e estilo às mensagens no terminal — incluindo suporte a Termux.
 
-## 🛑 Status do Projeto: Versão Final Estável (Descontinuado)
+[![PyPI](https://img.shields.io/pypi/v/colorizador.svg)](https://pypi.org/project/colorizador/)
+[![Python](https://img.shields.io/pypi/pyversions/colorizador.svg)](https://pypi.org/project/colorizador/)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
 
-O `colorizador` chegou ao fim da sua linha de desenvolvimento ativo. O código foi completamente limpo e agora roda de forma 100% nativa (**zero dependências externas**), tornando-se extremamente veloz e ideal para scripts simples.
+## 📌 Status do projeto
 
-**Por que mudou?**
-O projeto cresceu e se transformou em um motor completo de componentes visuais CLI. Para refletir essa evolução, o desenvolvimento continuará exclusivamente na nova biblioteca **`estilizador`** a partir da versão 2.0.
+**Versão final: 1.0.0** — o projeto está concluído e mantém-se em modo de manutenção.
 
-👉 **Conheça e acompanhe o novo projeto:** [**`estilizador`**](https://github.com/diasval96/estilizador)
+O desenvolvimento contínuo de novos componentes CLI passou para o projeto **[Estilizador](https://github.com/diasval96/estilizador)**, que oferece uma experiência mais completa para barras de progresso, menus e interfaces visuais.
 
----
+## ✨ Recursos
 
-## 🚀 Como Instalar
+- API simples e escrita em português
+- Zero dependências externas
+- Compatível com Python 3.7 ou superior
+- Cores ANSI para texto e fundo
+- Cores adicionais de 256 cores
+- Atalhos para sucesso, erro, aviso e informação
+- Detecta automaticamente se o terminal suporta ANSI
+- Respeita a variável de ambiente `NO_COLOR`
+- Funciona em terminais comuns e no Termux
+
+## 📦 Instalação
 
 ```bash
 pip install colorizador
 ```
 
-## 🎨 Cores Disponíveis
+Para atualizar uma instalação existente:
 
-Você pode usar as cores diretamente como variáveis no seu código.
-
-| Cor de Texto (`estilos.nome`) | Cor de Fundo (`estilos.fundo_nome`) | Exemplo Visual Equivalente |
-| :--- | :--- | :--- |
-| `verde` | `fundo_verde` | Verde padrão |
-| `azul` | `fundo_azul` | Azul padrão |
-| `azul_claro` | *Não disponível* | Azul brilhante |
-| `amarelo` | `fundo_amarelo` | Amarelo padrão |
-| `vermelho` | `fundo_vermelho` | Vermelho padrão |
-| `preto` | `fundo_preto` | Preto padrão |
-| `branco` | `fundo_branco` *(Nova!)* | Branco padrão |
-| `rosa` *(Nova!)* | *Não disponível* | Rosa / Magenta brilhante |
-| `dourado` *(Nova!)* | *Não disponível* | Tom dourado (256-cores) |
-| `laranja` *(Nova!)* | *Não disponível* | Tom laranja (256-cores) |
-
-> **⚠️ Nota de Segurança:** Se você utilizar variáveis brutas de cores (como `estilos.verde`), lembre-se de concatenar `estilos.reset` no final, principalmente antes de chamadas de `input()`, para evitar vazamento de cores para o prompt e teclado do usuário!
-
-## 💻 Como Usar
-
-### 1. Usando as variáveis de cores diretas
-```python
-import colorizador
-
-print(f"{colorizador.verde}Texto em verde!{colorizador.reset}")
-print(f"{colorizador.fundo_amarelo}{colorizador.preto}Texto preto com fundo amarelo!{colorizador.reset}")
+```bash
+pip install --upgrade colorizador
 ```
 
-### 2. Usando as funções facilitadoras (Mais rápido para digitar no celular!)
-As funções abaixo já limpam a formatação automaticamente no final da mensagem.
+## 🚀 Uso rápido
+
+### Cores diretas
 
 ```python
 import colorizador
 
-# Atalhos rápidos com ícones inclusos
-colorizador.sucesso("O arquivo foi baixado com sucesso!")
+print(f"{colorizador.verde}Operação concluída!{colorizador.reset}")
+print(f"{colorizador.fundo_amarelo}{colorizador.preto} Aviso importante {colorizador.reset}")
+```
+
+Sempre use `colorizador.reset` ao utilizar variáveis de cor diretamente. Isso evita que a formatação continue ativa em textos ou mensagens posteriores, especialmente em chamadas de `input()`.
+
+### Funções facilitadoras
+
+As funções abaixo adicionam um ícone e restauram a formatação automaticamente:
+
+```python
+import colorizador
+
+colorizador.sucesso("Arquivo baixado com sucesso!")
 colorizador.erro("Falha ao conectar ao servidor.")
 colorizador.aviso("O espaço em disco está acabando.")
-
-# Customização total em uma linha
-colorizador.colorir("Texto Personalizado", cor_texto=colorizador.azul_claro, cor_fundo=colorizador.fundo_preto)
+colorizador.info("Nova atualização disponível.")
 ```
 
-## 🤝 Histórico e Contribuições
+Saída esperada em um terminal compatível:
 
-Este projeto teve sua base construída em código aberto! Agradecemos a todos da comunidade que apoiaram a v1.0.0. Para novos recursos, ferramentas visuais complexas (como barras de progresso e animações), por favor, envie suas contribuições diretamente para o repositório do **`estilizador`**.
+```text
+✓ Arquivo baixado com sucesso!
+✗ Falha ao conectar ao servidor.
+⚠ O espaço em disco está acabando.
+ℹ Nova atualização disponível.
+```
+
+### Personalização
+
+```python
+import colorizador
+
+colorizador.colorir(
+    "Mensagem personalizada",
+    cor_texto=colorizador.azul_claro,
+    cor_fundo=colorizador.fundo_preto,
+)
+```
+
+A função `colorir()` aceita `cor_texto` e `cor_fundo` como parâmetros opcionais.
+
+## 🎨 Paleta disponível
+
+| Cor de texto | Cor de fundo |
+| :--- | :--- |
+| `preto` | `fundo_preto` |
+| `vermelho` | `fundo_vermelho` |
+| `verde` | `fundo_verde` |
+| `amarelo` | `fundo_amarelo` |
+| `azul` | `fundo_azul` |
+| `branco` | `fundo_branco` |
+| `azul_claro` | — |
+| `rosa` | — |
+| `dourado` | — |
+| `laranja` | — |
+
+### Controle
+
+| Nome | Função |
+| :--- | :--- |
+| `reset` | Restaura as cores e estilos padrão |
+| `ATIVO` | Indica se os códigos ANSI estão ativos |
+
+As cores são desativadas automaticamente quando a saída não é um terminal, quando `NO_COLOR` está definido ou quando o suporte ANSI não é detectado.
+
+## 🧩 API
+
+| Nome | Uso |
+| :--- | :--- |
+| `sucesso(texto)` | Mostra uma mensagem verde com `✓` |
+| `erro(texto)` | Mostra uma mensagem vermelha com `✗` |
+| `aviso(texto)` | Mostra uma mensagem amarela com `⚠` |
+| `info(texto)` | Mostra uma mensagem azul clara com `ℹ` |
+| `colorir(texto, cor_texto, cor_fundo)` | Exibe texto com cores personalizadas e reset automático |
+
+## 📱 Termux
+
+A biblioteca não requer instalações externas adicionais. Certifique-se apenas de que a saída esteja no terminal do Termux:
+
+```bash
+pkg install python
+pip install --upgrade pip
+pip install colorizador
+```
+
+## 🛠️ Desenvolvimento local
+
+Clone o repositório e execute o pacote diretamente:
+
+```bash
+git clone https://github.com/diasval96/colorizador.git
+cd colorizador
+python -m pip install -e .
+```
+
+## 🤝 Contribuição
+
+Sugestões de correções e melhorias são bem-vindas. Para mudanças maiores, abra uma issue para discutir a proposta antes de enviar um pull request.
+
+1. Faça um fork do projeto
+2. Crie uma branch para sua alteração
+3. Envie um pull request com uma descrição clara
+
+## 📄 Licença
+
+Distribuído sob a licença **MIT**. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
+
+---
+
+Criado por **Dias Valente 96** · [Perfil no GitHub](https://github.com/diasval96)
